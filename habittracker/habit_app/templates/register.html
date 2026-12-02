@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Register - HabitFlow</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10111c;color:#fff;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+.navbar{height:72px;background:rgba(16,17,28,.8);backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center}
+.logo{color:#b76cff;text-decoration:none;font-size:26px;font-weight:bold}
+.page{min-height:calc(100vh - 72px);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 90% 50%,rgba(6,182,212,.16),transparent 35%),#10111c}
+.line{position:absolute;height:160%;width:180px;transform:rotate(25deg);opacity:.35}
+.line.one{left:8%;top:-30%;background:linear-gradient(180deg,transparent,rgba(168,85,247,.25),transparent)}
+.line.two{left:28%;top:-30%;width:2px;background:linear-gradient(180deg,transparent,#a855f7,transparent);opacity:.7}
+.line.three{right:12%;top:-30%;background:linear-gradient(180deg,transparent,rgba(34,211,238,.2),transparent)}
+.line.four{right:30%;top:-30%;width:2px;background:linear-gradient(180deg,transparent,#22d3ee,transparent);opacity:.6}
+.register-card{width:430px;background:rgba(27,29,45,.8);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:40px;backdrop-filter:blur(20px);box-shadow:0 30px 80px rgba(0,0,0,.4);position:relative;z-index:2}
+.register-card h1{font-size:34px;font-weight:700}
+.register-card p{color:#a5aec1}
+.form-label{color:#d9dce7}
+.form-control{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:12px;padding:12px 14px}
+.form-control:focus{background:rgba(255,255,255,.07);border-color:#a855f7;color:#fff;box-shadow:0 0 0 .2rem rgba(168,85,247,.15)}
+.form-control::placeholder{color:#73798c}
+.btn-main{background:linear-gradient(90deg,#9b5de5,#7c4dff);border:0;color:#fff;border-radius:12px;padding:12px}
+.btn-main:hover{background:linear-gradient(90deg,#8746d2,#693ee0);color:#fff}
+.login-link{color:#b76cff;text-decoration:none}
+.login-link:hover{color:#22d3ee}
+@media(max-width:576px){
+.register-card{width:calc(100% - 30px);padding:30px 25px}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+<div class="container">
+<a href="/" class="logo">HabitFlow</a>
+</div>
+</nav>
+
+<section class="page">
+<div class="line one"></div>
+<div class="line two"></div>
+<div class="line three"></div>
+<div class="line four"></div>
+
+<div class="register-card">
+
+<div class="text-center mb-4">
+<h1>Create Account</h1>
+<p class="mt-2 mb-0">Start building better habits today</p>
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label class="form-label">Username</label>
+<input type="text" name="username" class="form-control" placeholder="Enter username" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Email</label>
+<input type="email" name="email" class="form-control" placeholder="Enter email" required>
+</div>
+
+<div class="mb-4">
+<label class="form-label">Password</label>
+<input type="password" name="password" class="form-control" placeholder="Enter password" required>
+</div>
+
+<button type="submit" class="btn btn-main w-100">Create Account</button>
+
+</form>
+
+<p class="text-center mt-4 mb-0">
+Already have an account?
+<a href="/login/" class="login-link">Login</a>
+</p>
+
+</div>
+</section>
+
+</body>
+</html>
+

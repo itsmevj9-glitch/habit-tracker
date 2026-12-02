@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Dashboard - HabitFlow</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #10111c;
+        color: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+        min-height: 100vh;
+      }
+      .navbar {
+        height: 72px;
+        background: rgba(16, 17, 28, 0.88) !important;
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        position: relative;
+        z-index: 10;
+      }
+      .logo {
+        color: #b76cff !important;
+        font-size: 25px;
+      }
+      .user-box {
+        color: #a5aec1;
+      }
+      .logout {
+        border: 1px solid #4b5268;
+        color: #fff;
+      }
+      .logout:hover {
+        background: #25283a;
+        color: #fff;
+      }
+      .dashboard {
+        position: relative;
+        min-height: calc(100vh - 72px);
+        overflow: hidden;
+      }
+      .diagonal {
+        position: absolute;
+        pointer-events: none;
+        transform: rotate(25deg);
+        z-index: 0;
+      }
+      .glow-one {
+        width: 260px;
+        height: 150%;
+        left: -80px;
+        top: -25%;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(139, 92, 246, 0.13),
+          rgba(168, 85, 247, 0.2),
+          transparent
+        );
+        filter: blur(18px);
+      }
+      .glow-two {
+        width: 170px;
+        height: 150%;
+        left: 22%;
+        top: -25%;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(168, 85, 247, 0.08),
+          rgba(168, 85, 247, 0.18),
+          transparent
+        );
+        filter: blur(12px);
+      }
+      .glow-three {
+        width: 300px;
+        height: 150%;
+        right: 7%;
+        top: -25%;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(34, 211, 238, 0.1),
+          rgba(6, 182, 212, 0.2),
+          transparent
+        );
+        filter: blur(20px);
+      }
+      .glow-four {
+        width: 130px;
+        height: 150%;
+        right: -30px;
+        top: -25%;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(59, 130, 246, 0.1),
+          rgba(59, 130, 246, 0.2),
+          transparent
+        );
+        filter: blur(14px);
+      }
+      .line-one {
+        width: 2px;
+        height: 150%;
+        left: 18%;
+        top: -25%;
+        background: linear-gradient(180deg, transparent, #a855f7, transparent);
+        opacity: 0.55;
+      }
+      .line-two {
+        width: 2px;
+        height: 150%;
+        right: 20%;
+        top: -25%;
+        background: linear-gradient(180deg, transparent, #22d3ee, transparent);
+        opacity: 0.5;
+      }
+      .content {
+        position: relative;
+        z-index: 2;
+      }
+      .welcome {
+        padding-top: 45px;
+      }
+      .welcome small {
+        color: #22d3ee;
+        letter-spacing: 2px;
+        font-weight: bold;
+      }
+      .welcome h1 {
+        font-size: 42px;
+        font-weight: 700;
+        margin-top: 8px;
+      }
+      .welcome p {
+        color: #8f96aa;
+      }
+      .add-btn {
+        background: linear-gradient(90deg, #9b5de5, #7c4dff);
+        border: 0;
+        color: #fff;
+        border-radius: 12px;
+        padding: 12px 22px;
+        box-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
+      }
+      .add-btn:hover {
+        background: linear-gradient(90deg, #8746d2, #693ee0);
+        color: #fff;
+      }
+      .overview {
+        background: #16222f;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 22px;
+        padding: 25px;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+      }
+      .stat {
+        position: relative;
+        overflow: hidden;
+        border-radius: 17px;
+        padding: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        min-height: 105px;
+        backdrop-filter: blur(15px);
+      }
+      .stat:before {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        right: -35px;
+        top: -40px;
+        border-radius: 50%;
+        filter: blur(30px);
+      }
+      .stat-purple {
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.2),
+          rgba(168, 85, 247, 0.06)
+        );
+        box-shadow: 0 0 30px rgba(76, 2, 248, 0.18);
+      }
+      .stat-purple:before {
+        background: #a855f7;
+      }
+      .stat-cyan {
+        background: linear-gradient(
+          135deg,
+          rgba(6, 182, 212, 0.2),
+          rgba(34, 211, 238, 0.06)
+        );
+        box-shadow: 0 0 30px rgba(34, 211, 238, 0.16);
+      }
+      .stat-cyan:before {
+        background: #22d3ee;
+      }
+      .stat-blue {
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.2),
+          rgba(37, 99, 235, 0.06)
+        );
+        box-shadow: 0 0 30px rgba(1, 94, 243, 0.18);
+      }
+      .stat-blue:before {
+        background: #3b82f6;
+      }
+      .stat small {
+        color: #9ca3b5;
+        letter-spacing: 1px;
+      }
+      .stat h3 {
+        margin: 6px 0 0;
+        font-weight: bold;
+        position: relative;
+        z-index: 2;
+      }
+      .section-title {
+        font-size: 25px;
+        font-weight: bold;
+      }
+      .habit-card {
+        height: 100%;
+        background: rgba(27, 29, 45, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        backdrop-filter: blur(15px);
+        transition: 0.3s;
+        overflow: hidden;
+        position: relative;
+      }
+      .habit-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(183, 108, 255, 0.45);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      }
+      .habit-top {
+        height: 5px;
+        background: linear-gradient(90deg, #a855f7, #22d3ee);
+      }
+      .habit-body {
+        padding: 23px;
+      }
+      .habit-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 13px;
+        background: rgba(168, 85, 247, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+      }
+      .habit-name {
+        font-size: 20px;
+        font-weight: bold;
+      }
+      .description {
+        color: #858ca0;
+        min-height: 48px;
+      }
+      .completed {
+        background: rgba(16, 185, 129, 0.13);
+        color: #34d399;
+        border: 1px solid rgba(52, 211, 153, 0.2);
+      }
+      .pending {
+        background: rgba(245, 158, 11, 0.12);
+        color: #fbbf24;
+        border: 1px solid rgba(251, 191, 36, 0.2);
+      }
+      .badge {
+        padding: 8px 12px;
+        border-radius: 20px;
+        font-weight: 500;
+      }
+      .progress {
+        height: 8px;
+        background: #292c3d;
+      }
+      .progress-bar {
+        background: linear-gradient(90deg, #9b5de5, #22d3ee);
+        box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+      }
+      .empty-box {
+        background: rgba(27, 29, 45, 0.75);
+        border: 1px dashed #3c4052;
+        border-radius: 20px;
+        padding: 50px;
+      }
+      .added-time {
+        color: #7f879b;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .habit-time {
+        color: #22d3ee;
+        font-size: 13px;
+        font-weight: 600;
+        background: rgba(34, 211, 238, 0.08);
+        border: 1px solid rgba(34, 211, 238, 0.15);
+        padding: 7px 10px;
+        border-radius: 10px;
+        margin-right: 45px;
+        white-space: nowrap;
+      }
+      .habit-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: 25px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .habit-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .skip-btn,
+      .complete-btn {
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.25s;
+      }
+
+      .skip-btn {
+        color: #a5aec1;
+        border: 1px solid #41475a;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .skip-btn:hover {
+        background: #292d3d;
+        color: #fff;
+      }
+
+      .complete-btn {
+        color: #fff;
+        background: linear-gradient(90deg, #10b981, #06b6d4);
+        border: 1px solid rgba(52, 211, 153, 0.3);
+        box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+      }
+
+      .complete-btn:hover {
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 0 22px rgba(16, 185, 129, 0.3);
+      }
+
+      .leaderboard-btn {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(90deg, #2563eb, #38bdf8);
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: 0.25s;
+      }
+
+      .leaderboard-btn:hover {
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      .completed-message {
+        color: #34d399;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .habit-footer {
+        background: #151621;
+        color: #a5aec1;
+        padding: 55px 0 20px;
+        margin-top: 60px;
+        border-top: 1px solid #292b3a;
+      }
+
+      .footer-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #ffffff;
+        font-size: 25px;
+        font-weight: 700;
+        text-decoration: none;
+        margin-bottom: 18px;
+      }
+
+      .logo-icon {
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #b76cff;
+        color: #ffffff;
+        border-radius: 10px;
+        font-size: 22px;
+        font-weight: 800;
+      }
+
+      .footer-description {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #a5aec1;
+        max-width: 340px;
+        margin-bottom: 18px;
+      }
+
+      .footer-tagline {
+        color: #d2a8ff;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .footer-tagline span {
+        color: #b76cff;
+        margin-right: 5px;
+      }
+
+      .footer-heading {
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 22px;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 13px;
+        font-size: 13px;
+        color: #a5aec1;
+      }
+
+      .footer-links a {
+        color: #a5aec1;
+        text-decoration: none;
+        transition: color 0.25s ease;
+      }
+
+      .footer-links a:hover {
+        color: #c995ff;
+        padding-left: 4px;
+      }
+
+      .footer-quote {
+        color: #d2a8ff;
+        font-size: 13px;
+        font-style: italic;
+        padding: 12px 14px;
+        background: #202130;
+        border-left: 3px solid #b76cff;
+        border-radius: 4px;
+      }
+
+      .footer-divider {
+        border-color: #343545;
+        margin: 35px 0 20px;
+        opacity: 1;
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .footer-bottom p {
+        margin: 0;
+        font-size: 12px;
+        color: #f2f5fc;
+      }
+
+      .heart {
+        color: #ff6b81;
+      }
+
+      @media (max-width: 767px) {
+        .habit-footer {
+          padding-top: 40px;
+          margin-top: 40px;
+        }
+
+        .footer-heading {
+          margin-bottom: 14px;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+      }
+
+      .habit-menu {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+      }
+
+      .menu-btn {
+        width: 35px;
+        height: 35px;
+        border: none;
+        border-radius: 9px;
+        background: rgba(96, 165, 250, 0.12);
+        color: #93c5fd;
+        font-size: 22px;
+        line-height: 20px;
+        cursor: pointer;
+      }
+
+      .menu-btn:hover {
+        background: rgba(96, 165, 250, 0.22);
+      }
+
+      .menu-dropdown {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 42px;
+        width: 150px;
+        background: #102b47;
+        border: 1px solid rgba(96, 165, 250, 0.2);
+        border-radius: 12px;
+        padding: 6px;
+        z-index: 100;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+      }
+
+      .menu-dropdown a {
+        display: block;
+        padding: 10px 12px;
+        color: #dbeafe;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      .menu-dropdown .delete-habit {
+        color: #fca5a5;
+      }
+
+      .menu-dropdown .delete-habit:hover {
+        background: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+      }
+
+      .menu-dropdown a:hover {
+        background: #173b5f;
+        color: #fff;
+      }
+      @media (max-width: 768px) {
+        .welcome h1 {
+          font-size: 34px;
+        }
+        .user-box {
+          display: none;
+        }
+        .welcome {
+          padding-top: 30px;
+        }
+        .diagonal {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand logo fw-bold" href="{% url 'dashboard' %}"
+          >HabitFlow</a
+        >
+        <div class="d-flex align-items-center gap-3">
+          <span class="user-box">Welcome, {{ request.user.username }}</span>
+          <a href="{% url 'logout' %}" class="btn logout btn-sm">Logout</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="dashboard">
+      <div class="diagonal glow-one"></div>
+      <div class="diagonal glow-two"></div>
+      <div class="diagonal glow-three"></div>
+      <div class="diagonal glow-four"></div>
+      <div class="diagonal line-one"></div>
+      <div class="diagonal line-two"></div>
+
+      <div class="container content">
+        <div class="welcome">
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-3"
+          >
+            <div>
+              <small>YOUR DAILY JOURNEY</small>
+              <h1>Good to see you, {{ request.user.username }} 👋</h1>
+              <p>Stay consistent. Small actions create big changes.</p>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+              <a href="{% url 'add_habit' %}" class="btn add-btn">
+                + Add Habit
+              </a>
+
+              <a href="{% url 'leaderboard' %}" class="leaderboard-btn">
+                Leaderboard
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview mt-4 mb-5">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="stat stat-purple">
+                <small>TOTAL HABITS</small>
+                <h3>{{ habits|length }}</h3>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="stat stat-cyan">
+                <small>DAILY GOAL</small>
+                <h3>Stay Consistent</h3>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="stat stat-blue">
+                <small>PROGRESS</small>
+                <h3>Keep Going 🔥</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <div class="d-flex justify-content-between mb-2">
+              <small class="text-secondary">Today's Progress</small>
+              <small class="text-info">Keep it up!</small>
+            </div>
+            <div class="progress">
+              <div class="progress-bar" style="width: 70%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="section-title mb-0">My Habits</h2>
+          <span class="text-secondary">{{ habits|length }} habits</span>
+        </div>
+
+        <div class="row g-4 pb-5">
+          {% for habit in habits %}
+
+          <div class="col-md-6 col-lg-4">
+            <div class="habit-card">
+              <div class="habit-top"></div>
+
+              <div class="habit-menu">
+                <button
+                  class="menu-btn"
+                  type="button"
+                  onclick="toggleMenu('{{ habit.id }}')"
+                >
+                  ⋮
+                </button>
+
+                <div class="menu-dropdown" id="menu-{{ habit.id }}">
+                  <a href="{% url 'edit_habit' habit.id %}"> ✏️ Edit </a>
+
+                  <a href="{% url 'habit_streak' habit.id %}"> 🔥 Streak </a>
+
+                  <a href="{% url 'habit_graph' habit.id %}"> 📊 Graph </a>
+                  <a
+                    href="{% url 'delete_habit' habit.id %}"
+                    class="delete-habit"
+                    onclick="return confirmDelete(event, '{{ habit.name|escapejs }}')"
+                  >
+                    🗑️ Delete
+                  </a>
+                </div>
+              </div>
+
+              <div class="habit-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="habit-icon">🎯</div>
+
+                  <div class="habit-time">
+                    ⏰ {{ habit.habit_time|time:"h:i A" }}
+                  </div>
+                </div>
+
+                <div class="habit-name mt-3 mb-2">{{ habit.name }}</div>
+
+                <p class="description mb-4">{{ habit.description }}</p>
+
+                <div class="habit-footer">
+                  <div class="habit-actions">
+                    {% if not habit.completed %}
+
+                    <a href="{% url 'skip_habit' habit.id %}" class="skip-btn">
+                      Skip
+                    </a>
+
+                    <a
+                      href="{% url 'complete_habit' habit.id %}"
+                      class="complete-btn"
+                    >
+                      Complete
+                    </a>
+
+                    {% else %}
+
+                    <span class="completed-message"> ✓ Completed </span>
+
+                    {% endif %}
+                  </div>
+
+                  <div>
+                    {% if habit.completed %}
+
+                    <span class="badge completed"> Completed </span>
+
+                    {% else %}
+
+                    <span class="badge pending"> Pending </span>
+
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {% empty %}
+
+          <div class="col-12">
+            <div class="empty-box text-center">
+              <div style="font-size: 45px">🎯</div>
+
+              <h3 class="mt-3">No habits yet</h3>
+
+              <p class="text-secondary">
+                Create your first habit and start your journey.
+              </p>
+
+              <a href="{% url 'add_habit' %}" class="btn add-btn mt-2">
+                + Create Your First Habit
+              </a>
+            </div>
+          </div>
+
+          {% endfor %}
+        </div>
+      </div>
+
+      <footer class="habit-footer">
+        <div class="container">
+          <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+              <a href="{% url 'home' %}" class="footer-logo">
+                <span class="logo-icon">H</span> HabitFlow
+              </a>
+              <p class="footer-description">
+                Build better habits, stay consistent, and become the best
+                version of yourself. Small steps every day lead to big changes.
+              </p>
+              <div class="footer-tagline">
+                <span>✦</span> Small habits. Big changes.
+              </div>
+            </div>
+
+            
+
+            <div class="col-lg-3 col-md-6">
+              <h5 class="footer-heading">Why HabitFlow?</h5>
+              <ul class="footer-links">
+                <li>✓ Track your daily habits</li>
+                <li>✓ Build consistent routines</li>
+                <li>✓ Monitor your progress</li>
+                <li>✓ Celebrate small wins</li>
+              </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+              <h5 class="footer-heading">Daily Reminder</h5>
+              <p class="footer-description">
+                You don't need to be perfect. You just need to keep showing up.
+              </p>
+              <div class="footer-quote">"Consistency creates progress."</div>
+            </div>
+          </div>
+
+          <hr class="footer-divider" />
+
+          <div class="footer-bottom">
+            <p>© {% now "Y" %} HabitFlow. All rights reserved.</p>
+            <p>Made with <span class="heart">♥</span> for better habits.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      function toggleMenu(id) {
+        const menu = document.getElementById("menu-" + id);
+
+        document.querySelectorAll(".menu-dropdown").forEach(function (item) {
+          if (item !== menu) {
+            item.style.display = "none";
+          }
+        });
+
+        if (menu.style.display === "block") {
+          menu.style.display = "none";
+        } else {
+          menu.style.display = "block";
+        }
+      }
+
+      function confirmDelete(event, habitName) {
+        const confirmed = confirm(
+          'Are you sure you want to delete "' + habitName + '"?',
+        );
+
+        if (!confirmed) {
+          event.preventDefault();
+          return false;
+        }
+
+        return true;
+      }
+    </script>
+  </body>
+</html>

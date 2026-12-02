@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Leaderboard - HabitFlow</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(
+            circle at 10% 10%,
+            rgba(37, 99, 235, 0.18),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 90% 80%,
+            rgba(14, 165, 233, 0.15),
+            transparent 30%
+          ),
+          #071426;
+        color: #ffffff;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .navbar {
+        height: 72px;
+        background: #06101f !important;
+        border-bottom: 1px solid rgba(96, 165, 250, 0.15);
+      }
+
+      .logo {
+        color: #60a5fa !important;
+        font-size: 25px;
+        font-weight: 700;
+      }
+
+      .back-btn {
+        color: #93c5fd;
+        border: 1px solid #2563eb;
+        border-radius: 10px;
+        padding: 7px 15px;
+        text-decoration: none;
+        transition: 0.25s;
+      }
+
+      .back-btn:hover {
+        background: #2563eb;
+        color: #fff;
+      }
+
+      .page {
+        padding: 50px 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .glow {
+        position: absolute;
+        width: 350px;
+        height: 700px;
+        left: -120px;
+        top: 80px;
+        transform: rotate(-25deg);
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(37, 99, 235, 0.14),
+          rgba(14, 165, 233, 0.16),
+          transparent
+        );
+        filter: blur(25px);
+        pointer-events: none;
+      }
+
+      .title-section {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        margin-bottom: 45px;
+      }
+
+      .title-section h1 {
+        font-size: 40px;
+        font-weight: 700;
+        color: #e0f2fe;
+      }
+
+      .title-section p {
+        color: #93a9c4;
+        margin-top: 10px;
+      }
+
+      .podium {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 40px;
+      }
+
+      .rank-card {
+        background: rgba(15, 35, 60, 0.92);
+        border: 1px solid rgba(96, 165, 250, 0.2);
+        border-radius: 20px;
+        padding: 28px 20px;
+        text-align: center;
+        height: 100%;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        transition: 0.25s;
+      }
+
+      .rank-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .rank-number {
+        font-size: 34px;
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+
+      .medal {
+        font-size: 45px;
+        margin-bottom: 12px;
+      }
+
+      .first {
+        border: 1px solid rgba(250, 204, 21, 0.5);
+        box-shadow: 0 15px 40px rgba(250, 204, 21, 0.12);
+      }
+
+      .second {
+        border: 1px solid rgba(203, 213, 225, 0.5);
+        box-shadow: 0 15px 40px rgba(203, 213, 225, 0.1);
+      }
+
+      .third {
+        border: 1px solid rgba(180, 83, 9, 0.5);
+        box-shadow: 0 15px 40px rgba(180, 83, 9, 0.12);
+      }
+
+      .first .rank-number {
+        color: #facc15;
+      }
+
+      .second .rank-number {
+        color: #cbd5e1;
+      }
+
+      .third .rank-number {
+        color: #cd7f32;
+      }
+
+      .username {
+        color: #e0f2fe;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .score {
+        color: #60a5fa;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .streak {
+        color: #93c5fd;
+        font-size: 13px;
+        margin-top: 7px;
+      }
+
+      .leaderboard-box {
+        position: relative;
+        z-index: 2;
+        background: #0d2138;
+        border: 1px solid rgba(96, 165, 250, 0.2);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      }
+
+      .leaderboard-header {
+        padding: 22px 25px;
+        background: #102b47;
+        border-bottom: 1px solid rgba(96, 165, 250, 0.15);
+      }
+
+      .leaderboard-header h4 {
+        margin: 0;
+        color: #dbeafe;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .table {
+        margin: 0;
+        color: #dbeafe;
+      }
+
+      .table thead th {
+        background: #102b47;
+        color: #93c5fd;
+        border-bottom: 1px solid rgba(96, 165, 250, 0.15);
+        padding: 16px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .table tbody td {
+        background: #0d2138;
+        color: #cbd5e1;
+        border-bottom: 1px solid rgba(96, 165, 250, 0.1);
+        padding: 18px 16px;
+        vertical-align: middle;
+      }
+
+      .table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .table tbody tr:hover td {
+        background: #112b47;
+      }
+
+      .table-rank {
+        color: #60a5fa;
+        font-weight: 800;
+      }
+
+      .table-user {
+        color: #e0f2fe;
+        font-weight: 700;
+      }
+
+      .completed {
+        color: #38bdf8;
+        font-weight: 700;
+      }
+
+      .login-streak {
+        color: #93c5fd;
+        font-weight: 600;
+      }
+
+      .empty {
+        text-align: center;
+        padding: 50px;
+        color: #7890aa;
+        background: #0d2138;
+      }
+
+      @media (max-width: 768px) {
+        .navbar {
+          height: auto;
+          padding: 15px 0;
+        }
+
+        .page {
+          padding: 35px 0;
+        }
+
+        .title-section h1 {
+          font-size: 30px;
+        }
+
+        .rank-card {
+          margin-bottom: 15px;
+        }
+
+        .leaderboard-box {
+          overflow-x: auto;
+        }
+
+        .table {
+          min-width: 600px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="container d-flex justify-content-between align-items-center">
+        <a href="{% url 'dashboard' %}" class="navbar-brand logo">
+          HabitFlow
+        </a>
+
+        <a href="{% if request.user.is_superuser %}{% url 'admin_dashboard' %}{% else %}{% url 'dashboard' %}{% endif %}" class="back-btn">
+      Back to Dashboard
+    </a>
+      </div>
+    </nav>
+
+    <main class="page">
+      <div class="glow"></div>
+
+      <div class="container">
+        <div class="title-section">
+          <h1>🏆 Leaderboard</h1>
+          <p>
+            Consistency creates progress. See who's leading the HabitFlow
+            community.
+          </p>
+        </div>
+
+        {% if leaderboard %}
+
+        <div class="row g-4 podium justify-content-center">
+          {% for data in leaderboard|slice:":3" %}
+
+          <div class="col-lg-4 col-md-6">
+            <div
+              class="rank-card {% if data.rank == 1 %}first{% endif %} {% if data.rank == 2 %}second{% endif %} {% if data.rank == 3 %}third{% endif %}"
+            >
+              <div class="medal">
+                {% if data.rank == 1 %} 🥇 {% elif data.rank == 2 %} 🥈 {% elif data.rank == 3 %} 🥉 {% endif %}
+              </div>
+
+              <div class="rank-number">#{{ data.rank }}</div>
+
+              <div class="username">{{ data.user.username }}</div>
+
+              <div class="score">
+                {{ data.total_completed }} completed habits
+              </div>
+
+              <div class="streak">🔥 {{ data.streak }} days login streak</div>
+            </div>
+          </div>
+
+          {% endfor %}
+        </div>
+
+        <div class="leaderboard-box">
+          <div class="leaderboard-header">
+            <h4>All Rankings</h4>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>RANK</th>
+                  <th>USER</th>
+                  <th>COMPLETED HABITS</th>
+                  <th>LOGIN STREAK</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {% for data in leaderboard %}
+
+                <tr>
+                  <td>
+                    <span class="table-rank"> #{{ data.rank }} </span>
+                  </td>
+
+                  <td>
+                    <span class="table-user"> {{ data.user.username }} </span>
+                  </td>
+
+                  <td>
+                    <span class="completed"> {{ data.total_completed }} </span>
+                  </td>
+
+                  <td>
+                    <span class="login-streak"> {{ data.streak }} days </span>
+                  </td>
+                </tr>
+
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {% else %}
+
+        <div class="leaderboard-box">
+          <div class="empty">No users available for the leaderboard.</div>
+        </div>
+
+        {% endif %}
+      </div>
+    </main>
+  </body>
+</html>

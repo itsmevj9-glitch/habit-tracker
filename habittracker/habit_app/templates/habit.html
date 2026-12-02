@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>HabitFlow</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10111c;color:#fff;font-family:Arial,Helvetica,sans-serif}
+.navbar{height:72px;background:rgba(16,17,28,.8)!important;backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,.08)}
+.navbar-brand{color:#b76cff!important}
+.btn-main{background:linear-gradient(90deg,#9b5de5,#7c4dff);border:0;color:#fff}
+.btn-main:hover{background:linear-gradient(90deg,#8746d2,#693ee0);color:#fff}
+.btn-outline{border:1px solid #1f6671;color:#fff}
+.btn-outline:hover{background:#029ac0;color:#f8f9f9}
+.hero{min-height:680px;position:relative;overflow:hidden;display:flex;align-items:center;background:radial-gradient(circle at 5% 50%,rgba(139,92,246,.22),transparent 32%),radial-gradient(circle at 95% 50%,rgba(6,182,212,.18),transparent 32%),#10111c}
+.shape{position:absolute;transform:rotate(25deg);pointer-events:none}
+.shape1{width:180px;height:130%;left:5%;top:-15%;background:linear-gradient(180deg,transparent,rgba(139,92,246,.12),transparent)}
+/* .shape2{width:3px;height:130%;left:25%;top:-15%;background:linear-gradient(180deg,transparent,#a855f7,transparent);box-shadow:0 0 20px #a855f7} */
+.shape3{width:220px;height:130%;right:3%;top:-15%;background:linear-gradient(180deg,transparent,rgba(6,182,212,.1),transparent)}
+.shape4{width:3px;height:130%;right:25%;top:-15%;background:linear-gradient(180deg,transparent,#22d3ee,transparent);box-shadow:0 0 20px #22d3ee}
+.hero-content{position:relative;z-index:2}
+.hero h1{font-size:64px;line-height:1.05;letter-spacing:-2px}
+.hero h1 span{background:linear-gradient(90deg,#b76cff,#22d3ee);-webkit-background-clip:text;color:transparent}
+.hero p{color:#a5aec1;max-width:600px}
+.dashboard{background:rgba(27,29,45,.82);border:1px solid rgba(255,255,255,.1);border-radius:24px;backdrop-filter:blur(20px);box-shadow:0 30px 80px rgba(0,0,0,.4);position:relative;z-index:2}
+.habit{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+.check{width:28px;height:28px;background:#9b5de5}
+.stats{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:15px}
+.section{background:#131420;position:relative}
+.feature-box{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:20px;transition:.3s}
+.feature-box:hover{transform:translateY(-8px);border-color:rgba(183,108,255,.5);box-shadow:0 15px 40px rgba(139,92,246,.12)}
+.icon{font-size:38px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(183,108,255,.7),rgba(34,211,238,.7),transparent);box-shadow:0 0 12px rgba(168,85,247,.25)}
+footer{background:#10111c;border-top:1px solid rgba(255,255,255,.07)}
+@media(max-width:768px){
+.hero h1{font-size:44px}
+.hero{text-align:center}
+.hero p{margin:auto}
+.shape1,.shape3{width:100px}
+.shape2{left:10%}
+.shape4{right:10%}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand fw-bold fs-3" href="/">HabitFlow</a>
+<div class="d-flex gap-2">
+<a href="/login/" class="btn btn-outline">Login</a>
+<a href="/register/" class="btn btn-main">Get Started</a>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+<div class="shape shape4"></div>
+
+<div class="container hero-content">
+<div class="row align-items-center g-5">
+
+<div class="col-lg-7">
+<div class="mb-3 text-info fw-semibold">YOUR DAILY PROGRESS STARTS HERE</div>
+<h1 class="fw-bold">Build habits.<br><span>Change yourself.</span></h1>
+<p class="fs-5 mt-4 mb-4">Turn small daily actions into powerful routines. Track your habits, build streaks, and stay consistent.</p>
+<div class="d-flex gap-3">
+<a href="/register/" class="btn btn-main btn-lg px-4">Start Tracking →</a>
+<a href="/login/" class="btn btn-outline btn-lg px-4">Login</a>
+</div>
+</div>
+
+<div class="col-lg-5">
+<div class="dashboard p-4">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+<div>
+<small class="text-secondary">TODAY</small>
+<h4 class="mb-0">Your Habits</h4>
+</div>
+<span class="badge bg-dark">4/5 Done</span>
+</div>
+
+<div class="habit rounded-4 p-3 mb-3 d-flex justify-content-between align-items-center">
+<div>
+<div>💧 Drink Water</div>
+<small class="text-secondary">Daily</small>
+</div>
+<span class="check rounded-circle d-flex justify-content-center align-items-center">✓</span>
+</div>
+
+<div class="habit rounded-4 p-3 mb-3 d-flex justify-content-between align-items-center">
+<div>
+<div>📚 Read 30 Minutes</div>
+<small class="text-secondary">Daily</small>
+</div>
+<span class="check rounded-circle d-flex justify-content-center align-items-center">✓</span>
+</div>
+
+<div class="habit rounded-4 p-3 mb-3 d-flex justify-content-between align-items-center">
+<div>
+<div>🏃 Workout</div>
+<small class="text-secondary">Daily</small>
+</div>
+<span class="check rounded-circle d-flex justify-content-center align-items-center">✓</span>
+</div>
+
+<div class="habit rounded-4 p-3 mb-4 d-flex justify-content-between align-items-center">
+<div>
+<div>🧘 Meditation</div>
+<small class="text-secondary">Daily</small>
+</div>
+<span class="check rounded-circle d-flex justify-content-center align-items-center">✓</span>
+</div>
+
+<div class="row g-2">
+<div class="col-6">
+<div class="stats p-3">
+<small class="text-secondary">STREAK</small>
+<h5 class="mb-0 text-warning">🔥 12 Days</h5>
+</div>
+</div>
+<div class="col-6">
+<div class="stats p-3">
+<small class="text-secondary">COMPLETION</small>
+<h5 class="mb-0 text-info">86%</h5>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section py-5">
+<div class="container py-5 text-center">
+<small class="text-info fw-bold">WHY HABITFLOW?</small>
+<h2 class="fw-bold display-6 mt-2">Consistency beats motivation.</h2>
+<p class="text-secondary mb-5">Everything you need to turn your goals into daily actions.</p>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="feature-box p-4 h-100">
+<div class="icon mb-3">🔥</div>
+<h4>Build Streaks</h4>
+<p class="text-secondary">Keep your momentum going and watch your consistency grow every day.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="feature-box p-4 h-100">
+<div class="icon mb-3">📈</div>
+<h4>Track Progress</h4>
+<p class="text-secondary">See your progress clearly and understand how your daily actions add up.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="feature-box p-4 h-100">
+<div class="icon mb-3">🎯</div>
+<h4>Reach Your Goals</h4>
+<p class="text-secondary">Set meaningful habits and turn your long-term goals into reality.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<footer class="text-center text-secondary py-4">
+<p class="mb-0">© 2026 HabitFlow · Build. Track. Become.</p>
+</footer>
+
+</body>
+</html>
+

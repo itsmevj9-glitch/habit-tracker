@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Edit Habit</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(
+            circle at 10% 20%,
+            rgba(96, 165, 250, 0.15),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 90% 80%,
+            rgba(37, 99, 235, 0.18),
+            transparent 30%
+          ),
+          #071426;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #fff;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+      }
+
+      .edit-card {
+        width: 100%;
+        max-width: 550px;
+        background: #102b47;
+        border: 1px solid rgba(96, 165, 250, 0.2);
+        border-radius: 22px;
+        padding: 35px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      .edit-card h2 {
+        color: #dbeafe;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .edit-card p {
+        color: #8fa7c2;
+        margin-bottom: 30px;
+      }
+
+      .form-label {
+        color: #bfdbfe;
+        font-weight: 600;
+      }
+
+      .form-control {
+        background: #0b1d32;
+        border: 1px solid #294765;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px;
+      }
+
+      .form-control:focus {
+        background: #0b1d32;
+        color: #fff;
+        border-color: #38bdf8;
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+      }
+
+      .save-btn {
+        width: 100%;
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+        background: linear-gradient(90deg, #2563eb, #38bdf8);
+        color: #fff;
+        font-weight: 700;
+        margin-top: 10px;
+      }
+
+      .back-btn {
+        display: block;
+        text-align: center;
+        color: #93c5fd;
+        text-decoration: none;
+        margin-top: 18px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <div class="edit-card">
+        <h2>Edit Habit</h2>
+
+        <p>Update your habit details.</p>
+
+        <form method="POST">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label">Habit Name</label>
+            <input
+              type="text"
+              name="name"
+              class="form-control"
+              value="{{ habit.name }}"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="4" required>
+{{ habit.description }}</textarea
+            >
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Habit Time</label>
+            <input
+              type="time"
+              name="habit_time"
+              class="form-control"
+              value="{{ habit.habit_time|time:'H:i' }}"
+              required
+            />
+          </div>
+
+          <button type="submit" class="save-btn">Save Changes</button>
+        </form>
+
+        <a href="{% url 'dashboard' %}" class="back-btn">
+          ← Back to Dashboard
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

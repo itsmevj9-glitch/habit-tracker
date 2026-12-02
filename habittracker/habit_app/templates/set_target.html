@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Set Target - {{ habit.name }}</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(
+            circle at 15% 20%,
+            rgba(124, 77, 255, 0.18),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 85% 80%,
+            rgba(34, 211, 238, 0.12),
+            transparent 30%
+          ),
+          #08111f;
+        color: #fff;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+      }
+
+      .target-card {
+        width: 100%;
+        max-width: 520px;
+        padding: 35px;
+        background: #111d2d;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+      }
+
+      .target-label {
+        color: #22d3ee;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+      }
+
+      h1 {
+        margin-top: 8px;
+        font-size: 32px;
+        font-weight: 700;
+      }
+
+      .description {
+        color: #8f9bad;
+        margin-bottom: 30px;
+      }
+
+      .form-label {
+        color: #dbeafe;
+        font-weight: 600;
+      }
+
+      .form-control {
+        height: 52px;
+        background: #18283c;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border-radius: 12px;
+      }
+
+      .form-control:focus {
+        background: #18283c;
+        color: #fff;
+        border-color: #7c4dff;
+        box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.15);
+      }
+
+      .form-control::placeholder {
+        color: #6f7d91;
+      }
+
+      .help-text {
+        color: #718096;
+        font-size: 13px;
+        margin-top: 7px;
+      }
+
+      .save-btn {
+        width: 100%;
+        height: 52px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(90deg, #9b5de5, #7c4dff);
+        color: #fff;
+        font-weight: 600;
+        margin-top: 12px;
+      }
+
+      .save-btn:hover {
+        color: #fff;
+        background: linear-gradient(90deg, #8746d2, #693ee0);
+      }
+
+      .back-btn {
+        display: block;
+        text-align: center;
+        margin-top: 18px;
+        color: #8fa3ba;
+        text-decoration: none;
+      }
+
+      .back-btn:hover {
+        color: #fff;
+      }
+
+      .errorlist {
+        color: #f87171;
+        padding-left: 18px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <div class="target-card">
+        <span class="target-label">HABIT TARGET</span>
+
+        <h1>{{ habit.name }}</h1>
+
+        <p class="description">
+          Set your current value and the value you want to reach.
+        </p>
+
+        <form method="POST">
+          {% csrf_token %}
+
+          <div class="mb-4">
+            <label class="form-label"> Current Value </label>
+
+            {{ form.current_value }}
+
+            <div class="help-text">Example: Your current weight is 80 kg.</div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label"> Target Value </label>
+
+            {{ form.target_value }}
+
+            <div class="help-text">Example: Your target weight is 60 kg.</div>
+          </div>
+
+          {% if form.errors %} {{ form.errors }} {% endif %}
+
+          <button type="submit" class="save-btn">Save Target</button>
+        </form>
+
+        <a href="{% url 'dashboard' %}" class="back-btn">
+          ← Back to Dashboard
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

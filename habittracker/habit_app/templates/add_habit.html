@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Add Habit - HabitFlow</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10111c;color:#fff;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+.navbar{height:72px;background:rgba(16,17,28,.88)!important;backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{color:#b76cff!important;font-size:25px}
+.back-btn{border:1px solid #4b5268;color:#fff;border-radius:10px}
+.back-btn:hover{background:#25283a;color:#fff}
+.page{min-height:calc(100vh - 72px);position:relative;overflow:hidden;background:radial-gradient(circle at 90% 50%,rgba(6,182,212,.14),transparent 35%),#10111c;display:flex;align-items:center}
+.diagonal{position:absolute;height:150%;top:-25%;transform:rotate(25deg);pointer-events:none}
+.glow-one{width:260px;left:-80px;background:linear-gradient(180deg,transparent,rgba(168,85,247,.15),rgba(168,85,247,.22),transparent);filter:blur(18px)}
+.glow-two{width:150px;right:8%;background:linear-gradient(180deg,transparent,rgba(34,211,238,.12),rgba(34,211,238,.2),transparent);filter:blur(16px)}
+.line-one{width:2px;left:25%;background:linear-gradient(180deg,transparent,#a855f7,transparent);opacity:.55}
+.line-two{width:2px;right:28%;background:linear-gradient(180deg,transparent,#22d3ee,transparent);opacity:.5}
+.content{position:relative;z-index:2}
+.form-card{background:rgba(27,29,45,.84);border:1px solid rgba(255,255,255,.1);border-radius:24px;backdrop-filter:blur(20px);box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden}
+.card-line{height:5px;background:linear-gradient(90deg,#a855f7,#7c4dff,#22d3ee)}
+.card-body{padding:40px}
+.icon-box{width:58px;height:58px;border-radius:16px;background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.25);display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:0 0 25px rgba(168,85,247,.15)}
+.form-label{color:#d9dce7}
+.form-control{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:12px;padding:12px 14px}
+.form-control:focus{background:rgba(255,255,255,.07);border-color:#a855f7;color:#fff;box-shadow:0 0 0 .2rem rgba(168,85,247,.15)}
+.form-control::placeholder{color:#73798c}
+.add-btn{background:linear-gradient(90deg,#9b5de5,#7c4dff);border:0;color:#fff;border-radius:12px;padding:12px;box-shadow:0 0 25px rgba(139,92,246,.25)}
+.add-btn:hover{background:linear-gradient(90deg,#8746d2,#693ee0);color:#fff}
+.subtitle{color:#8f96aa}
+.tip{background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.12);border-radius:14px;color:#8f96aa}
+@media(max-width:768px){
+.page{padding:40px 0}
+.diagonal{display:none}
+.card-body{padding:30px 25px}
+.time-help{
+    display:block;
+    margin-top:8px;
+    color:#73798c;
+    font-size:12px;
+}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark">
+<div class="container">
+<a class="navbar-brand logo fw-bold" href="{% url 'dashboard' %}">HabitFlow</a>
+<a href="{% url 'dashboard' %}" class="btn back-btn btn-sm">← Dashboard</a>
+</div>
+</nav>
+
+<section class="page">
+
+<div class="diagonal glow-one"></div>
+<div class="diagonal glow-two"></div>
+<div class="diagonal line-one"></div>
+<div class="diagonal line-two"></div>
+
+<div class="container content">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-6 col-md-8">
+
+<div class="form-card">
+
+<div class="card-line"></div>
+
+<div class="card-body">
+
+<div class="d-flex align-items-center gap-3 mb-4">
+<div class="icon-box">🎯</div>
+<div>
+<h2 class="fw-bold mb-1">Add New Habit</h2>
+<p class="subtitle mb-0">Create a habit and start tracking.</p>
+</div>
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-4">
+<label class="form-label fw-semibold">Habit Name</label>
+<input type="text" name="name" class="form-control" placeholder="Example: Exercise" required>
+</div>
+
+<div class="mb-4">
+<label class="form-label fw-semibold">Description</label>
+<textarea name="description" class="form-control" rows="4" placeholder="Describe your habit..." required></textarea>
+</div>
+
+<div class="mb-4">
+    <label class="form-label fw-semibold">Habit Time</label>
+    <input type="time" name="habit_time" class="form-control" required>
+    <small class="time-help">
+        Choose the time you need to complete this habit.
+    </small>
+</div>
+
+<div class="tip p-3 mb-4">
+💡 <span>Choose a habit that you can realistically practice every day.</span>
+</div>
+
+<button type="submit" class="btn add-btn w-100">
++ Add Habit
+</button>
+
+</form>
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</body>
+</html>
